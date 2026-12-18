@@ -1,0 +1,1013 @@
+{
+ "countries": [
+  {
+   "country": "Denmark",
+   "code": "DNK",
+   "trust": 73.9,
+   "internet": 99.8
+  },
+  {
+   "country": "Norway",
+   "code": "NOR",
+   "trust": 72.1,
+   "internet": 99.0
+  },
+  {
+   "country": "Finland",
+   "code": "FIN",
+   "trust": 68.4,
+   "internet": 93.7
+  },
+  {
+   "country": "China",
+   "code": "CHN",
+   "trust": 63.5,
+   "internet": 92.0
+  },
+  {
+   "country": "Sweden",
+   "code": "SWE",
+   "trust": 62.8,
+   "internet": 95.5
+  },
+  {
+   "country": "Iceland",
+   "code": "ISL",
+   "trust": 62.3,
+   "internet": 98.2
+  },
+  {
+   "country": "Switzerland",
+   "code": "CHE",
+   "trust": 58.5,
+   "internet": 97.3
+  },
+  {
+   "country": "Netherlands",
+   "code": "NLD",
+   "trust": 57.0,
+   "internet": 97.0
+  },
+  {
+   "country": "New Zealand",
+   "code": "NZL",
+   "trust": 56.6,
+   "internet": 93.5
+  },
+  {
+   "country": "Austria",
+   "code": "AUT",
+   "trust": 49.8,
+   "internet": 94.9
+  },
+  {
+   "country": "Australia",
+   "code": "AUS",
+   "trust": 48.5,
+   "internet": 96.1
+  },
+  {
+   "country": "Canada",
+   "code": "CAN",
+   "trust": 46.7,
+   "internet": 94.4
+  },
+  {
+   "country": "United Kingdom",
+   "code": "GBR",
+   "trust": 43.3,
+   "internet": 95.5
+  },
+  {
+   "country": "Germany",
+   "code": "DEU",
+   "trust": 41.6,
+   "internet": 93.5
+  },
+  {
+   "country": "Spain",
+   "code": "ESP",
+   "trust": 41.0,
+   "internet": 95.8
+  },
+  {
+   "country": "Belarus",
+   "code": "BLR",
+   "trust": 40.0,
+   "internet": 94.3
+  },
+  {
+   "country": "Yemen",
+   "code": "YEM",
+   "trust": 38.5,
+   "internet": 17.5
+  },
+  {
+   "country": "United States",
+   "code": "USA",
+   "trust": 37.0,
+   "internet": 94.7
+  },
+  {
+   "country": "Singapore",
+   "code": "SGP",
+   "trust": 34.4,
+   "internet": 94.4
+  },
+  {
+   "country": "Estonia",
+   "code": "EST",
+   "trust": 33.9,
+   "internet": 92.2
+  },
+  {
+   "country": "Japan",
+   "code": "JPN",
+   "trust": 33.7,
+   "internet": 85.5
+  },
+  {
+   "country": "Uzbekistan",
+   "code": "UZB",
+   "trust": 33.6,
+   "internet": 89.5
+  },
+  {
+   "country": "South Korea",
+   "code": "KOR",
+   "trust": 32.9,
+   "internet": 97.9
+  },
+  {
+   "country": "Lithuania",
+   "code": "LTU",
+   "trust": 31.7,
+   "internet": 89.2
+  },
+  {
+   "country": "Thailand",
+   "code": "THA",
+   "trust": 28.9,
+   "internet": 90.9
+  },
+  {
+   "country": "Kuwait",
+   "code": "KWT",
+   "trust": 28.5,
+   "internet": 99.7
+  },
+  {
+   "country": "Ukraine",
+   "code": "UKR",
+   "trust": 28.3,
+   "internet": 82.5
+  },
+  {
+   "country": "Vietnam",
+   "code": "VNM",
+   "trust": 27.7,
+   "internet": 84.2
+  },
+  {
+   "country": "Czechia",
+   "code": "CZE",
+   "trust": 27.3,
+   "internet": 87.7
+  },
+  {
+   "country": "Hungary",
+   "code": "HUN",
+   "trust": 27.2,
+   "internet": 93.8
+  },
+  {
+   "country": "Italy",
+   "code": "ITA",
+   "trust": 26.6,
+   "internet": 89.2
+  },
+  {
+   "country": "Azerbaijan",
+   "code": "AZE",
+   "trust": 26.3,
+   "internet": 90.4
+  },
+  {
+   "country": "France",
+   "code": "FRA",
+   "trust": 26.3,
+   "internet": 88.7
+  },
+  {
+   "country": "Mongolia",
+   "code": "MNG",
+   "trust": 26.0,
+   "internet": 85.1
+  },
+  {
+   "country": "Andorra",
+   "code": "AND",
+   "trust": 25.5,
+   "internet": 94.4
+  },
+  {
+   "country": "Slovenia",
+   "code": "SVN",
+   "trust": 25.3,
+   "internet": 90.8
+  },
+  {
+   "country": "Poland",
+   "code": "POL",
+   "trust": 24.1,
+   "internet": 88.6
+  },
+  {
+   "country": "Pakistan",
+   "code": "PAK",
+   "trust": 23.3,
+   "internet": 57.3
+  },
+  {
+   "country": "South Africa",
+   "code": "ZAF",
+   "trust": 23.3,
+   "internet": 78.4
+  },
+  {
+   "country": "Russia",
+   "code": "RUS",
+   "trust": 22.9,
+   "internet": 94.4
+  },
+  {
+   "country": "Kazakhstan",
+   "code": "KAZ",
+   "trust": 22.8,
+   "internet": 93.4
+  },
+  {
+   "country": "Latvia",
+   "code": "LVA",
+   "trust": 22.2,
+   "internet": 92.7
+  },
+  {
+   "country": "Montenegro",
+   "code": "MNE",
+   "trust": 21.7,
+   "internet": 88.9
+  },
+  {
+   "country": "Slovakia",
+   "code": "SVK",
+   "trust": 21.6,
+   "internet": 89.8
+  },
+  {
+   "country": "Qatar",
+   "code": "QAT",
+   "trust": 21.4,
+   "internet": 98.1
+  },
+  {
+   "country": "Haiti",
+   "code": "HTI",
+   "trust": 21.3,
+   "internet": 47.9
+  },
+  {
+   "country": "Maldives",
+   "code": "MDV",
+   "trust": 21.1,
+   "internet": 85.2
+  },
+  {
+   "country": "Tajikistan",
+   "code": "TJK",
+   "trust": 20.6,
+   "internet": 55.8
+  },
+  {
+   "country": "Malaysia",
+   "code": "MYS",
+   "trust": 19.6,
+   "internet": 98.0
+  },
+  {
+   "country": "Argentina",
+   "code": "ARG",
+   "trust": 19.2,
+   "internet": 89.7
+  },
+  {
+   "country": "Guatemala",
+   "code": "GTM",
+   "trust": 18.0,
+   "internet": 60.2
+  },
+  {
+   "country": "Puerto Rico",
+   "code": "PRI",
+   "trust": 17.7,
+   "internet": 87.3
+  },
+  {
+   "country": "Armenia",
+   "code": "ARM",
+   "trust": 17.5,
+   "internet": 81.3
+  },
+  {
+   "country": "Algeria",
+   "code": "DZA",
+   "trust": 17.2,
+   "internet": 77.4
+  },
+  {
+   "country": "Bulgaria",
+   "code": "BGR",
+   "trust": 17.1,
+   "internet": 82.4
+  },
+  {
+   "country": "India",
+   "code": "IND",
+   "trust": 16.9,
+   "internet": 64.9
+  },
+  {
+   "country": "Portugal",
+   "code": "PRT",
+   "trust": 16.9,
+   "internet": 88.5
+  },
+  {
+   "country": "Rwanda",
+   "code": "RWA",
+   "trust": 16.6,
+   "internet": 31.7
+  },
+  {
+   "country": "Morocco",
+   "code": "MAR",
+   "trust": 16.5,
+   "internet": 91.2
+  },
+  {
+   "country": "Serbia",
+   "code": "SRB",
+   "trust": 16.3,
+   "internet": 87.7
+  },
+  {
+   "country": "Jordan",
+   "code": "JOR",
+   "trust": 15.9,
+   "internet": 95.6
+  },
+  {
+   "country": "Palestine",
+   "code": "PSE",
+   "trust": 15.8,
+   "internet": 86.6
+  },
+  {
+   "country": "Myanmar",
+   "code": "MMR",
+   "trust": 15.1,
+   "internet": 45.4
+  },
+  {
+   "country": "North Macedonia",
+   "code": "MKD",
+   "trust": 15.1,
+   "internet": 93.6
+  },
+  {
+   "country": "Iran",
+   "code": "IRN",
+   "trust": 14.8,
+   "internet": 85.3
+  },
+  {
+   "country": "Uruguay",
+   "code": "URY",
+   "trust": 14.5,
+   "internet": 92.0
+  },
+  {
+   "country": "Venezuela",
+   "code": "VEN",
+   "trust": 14.2,
+   "internet": 76.7
+  },
+  {
+   "country": "Turkey",
+   "code": "TUR",
+   "trust": 14.0,
+   "internet": 87.3
+  },
+  {
+   "country": "Tunisia",
+   "code": "TUN",
+   "trust": 13.8,
+   "internet": 76.5
+  },
+  {
+   "country": "Croatia",
+   "code": "HRV",
+   "trust": 13.6,
+   "internet": 83.6
+  },
+  {
+   "country": "Nigeria",
+   "code": "NGA",
+   "trust": 13.0,
+   "internet": 41.2
+  },
+  {
+   "country": "Bangladesh",
+   "code": "BGD",
+   "trust": 12.9,
+   "internet": 53.4
+  },
+  {
+   "country": "Chile",
+   "code": "CHL",
+   "trust": 12.9,
+   "internet": 95.6
+  },
+  {
+   "country": "Kyrgyzstan",
+   "code": "KGZ",
+   "trust": 12.8,
+   "internet": 92.0
+  },
+  {
+   "country": "Romania",
+   "code": "ROU",
+   "trust": 12.1,
+   "internet": 91.3
+  },
+  {
+   "country": "Ethiopia",
+   "code": "ETH",
+   "trust": 11.9,
+   "internet": 21.9
+  },
+  {
+   "country": "Iraq",
+   "code": "IRQ",
+   "trust": 11.0,
+   "internet": 81.5
+  },
+  {
+   "country": "Mexico",
+   "code": "MEX",
+   "trust": 10.5,
+   "internet": 83.1
+  },
+  {
+   "country": "Lebanon",
+   "code": "LBN",
+   "trust": 9.9,
+   "internet": 80.6
+  },
+  {
+   "country": "Bosnia and Herzegovina",
+   "code": "BIH",
+   "trust": 9.6,
+   "internet": 86.1
+  },
+  {
+   "country": "Kenya",
+   "code": "KEN",
+   "trust": 9.5,
+   "internet": 35.0
+  },
+  {
+   "country": "Libya",
+   "code": "LBY",
+   "trust": 9.1,
+   "internet": 82.0
+  },
+  {
+   "country": "Georgia",
+   "code": "GEO",
+   "trust": 9.0,
+   "internet": 83.8
+  },
+  {
+   "country": "Bolivia",
+   "code": "BOL",
+   "trust": 8.5,
+   "internet": 79.7
+  },
+  {
+   "country": "Greece",
+   "code": "GRC",
+   "trust": 8.4,
+   "internet": 86.3
+  },
+  {
+   "country": "Egypt",
+   "code": "EGY",
+   "trust": 7.3,
+   "internet": 74.6
+  },
+  {
+   "country": "Cyprus",
+   "code": "CYP",
+   "trust": 6.6,
+   "internet": 89.6
+  },
+  {
+   "country": "Brazil",
+   "code": "BRA",
+   "trust": 6.5,
+   "internet": 84.5
+  },
+  {
+   "country": "Ecuador",
+   "code": "ECU",
+   "trust": 5.8,
+   "internet": 77.2
+  },
+  {
+   "country": "Philippines",
+   "code": "PHL",
+   "trust": 5.3,
+   "internet": 67.3
+  },
+  {
+   "country": "Ghana",
+   "code": "GHA",
+   "trust": 5.0,
+   "internet": 72.2
+  },
+  {
+   "country": "Indonesia",
+   "code": "IDN",
+   "trust": 4.6,
+   "internet": 72.8
+  },
+  {
+   "country": "Colombia",
+   "code": "COL",
+   "trust": 4.5,
+   "internet": 79.3
+  },
+  {
+   "country": "Nicaragua",
+   "code": "NIC",
+   "trust": 4.2,
+   "internet": 61.4
+  },
+  {
+   "country": "Peru",
+   "code": "PER",
+   "trust": 4.2,
+   "internet": 82.0
+  },
+  {
+   "country": "Trinidad and Tobago",
+   "code": "TTO",
+   "trust": 3.2,
+   "internet": 82.2
+  },
+  {
+   "country": "Albania",
+   "code": "ALB",
+   "trust": 2.8,
+   "internet": 85.9
+  },
+  {
+   "country": "Zimbabwe",
+   "code": "ZWE",
+   "trust": 2.1,
+   "internet": 41.6
+  }
+ ],
+ "series": {
+  "Vietnam": [
+   [
+    2000,
+    0.3
+   ],
+   [
+    2001,
+    1.3
+   ],
+   [
+    2002,
+    1.9
+   ],
+   [
+    2003,
+    3.8
+   ],
+   [
+    2004,
+    7.6
+   ],
+   [
+    2005,
+    12.7
+   ],
+   [
+    2006,
+    17.3
+   ],
+   [
+    2007,
+    20.8
+   ],
+   [
+    2008,
+    23.9
+   ],
+   [
+    2009,
+    26.6
+   ],
+   [
+    2010,
+    30.6
+   ],
+   [
+    2011,
+    35.1
+   ],
+   [
+    2012,
+    36.8
+   ],
+   [
+    2013,
+    38.5
+   ],
+   [
+    2014,
+    41.0
+   ],
+   [
+    2015,
+    45.0
+   ],
+   [
+    2016,
+    53.0
+   ],
+   [
+    2017,
+    58.1
+   ],
+   [
+    2018,
+    69.8
+   ],
+   [
+    2019,
+    68.7
+   ],
+   [
+    2020,
+    70.3
+   ],
+   [
+    2021,
+    74.2
+   ],
+   [
+    2022,
+    78.6
+   ],
+   [
+    2023,
+    78.1
+   ],
+   [
+    2024,
+    84.2
+   ]
+  ],
+  "World": [
+   [
+    2005,
+    15.6
+   ],
+   [
+    2006,
+    17.2
+   ],
+   [
+    2007,
+    20.2
+   ],
+   [
+    2008,
+    22.8
+   ],
+   [
+    2009,
+    25.3
+   ],
+   [
+    2010,
+    28.4
+   ],
+   [
+    2011,
+    30.9
+   ],
+   [
+    2012,
+    33.3
+   ],
+   [
+    2013,
+    35.3
+   ],
+   [
+    2014,
+    37.4
+   ],
+   [
+    2015,
+    39.9
+   ],
+   [
+    2016,
+    43.6
+   ],
+   [
+    2017,
+    46.3
+   ],
+   [
+    2018,
+    49.4
+   ],
+   [
+    2019,
+    53.9
+   ],
+   [
+    2020,
+    60.1
+   ],
+   [
+    2021,
+    63.8
+   ],
+   [
+    2022,
+    67.0
+   ],
+   [
+    2023,
+    69.2
+   ],
+   [
+    2024,
+    71.2
+   ],
+   [
+    2025,
+    73.6
+   ]
+  ],
+  "United States": [
+   [
+    2000,
+    43.1
+   ],
+   [
+    2001,
+    49.1
+   ],
+   [
+    2002,
+    58.8
+   ],
+   [
+    2003,
+    61.7
+   ],
+   [
+    2004,
+    64.8
+   ],
+   [
+    2005,
+    68.0
+   ],
+   [
+    2006,
+    68.9
+   ],
+   [
+    2007,
+    75.0
+   ],
+   [
+    2008,
+    74.0
+   ],
+   [
+    2009,
+    71.0
+   ],
+   [
+    2010,
+    71.7
+   ],
+   [
+    2011,
+    69.7
+   ],
+   [
+    2012,
+    74.7
+   ],
+   [
+    2013,
+    71.4
+   ],
+   [
+    2014,
+    73.0
+   ],
+   [
+    2015,
+    74.6
+   ],
+   [
+    2016,
+    85.5
+   ],
+   [
+    2017,
+    87.3
+   ],
+   [
+    2018,
+    88.5
+   ],
+   [
+    2019,
+    89.4
+   ],
+   [
+    2020,
+    90.3
+   ],
+   [
+    2021,
+    91.3
+   ],
+   [
+    2022,
+    92.7
+   ],
+   [
+    2023,
+    93.5
+   ],
+   [
+    2024,
+    94.7
+   ]
+  ],
+  "Denmark": [
+   [
+    2000,
+    39.2
+   ],
+   [
+    2001,
+    43.0
+   ],
+   [
+    2002,
+    64.2
+   ],
+   [
+    2003,
+    76.3
+   ],
+   [
+    2004,
+    80.9
+   ],
+   [
+    2005,
+    82.7
+   ],
+   [
+    2006,
+    86.7
+   ],
+   [
+    2007,
+    85.0
+   ],
+   [
+    2008,
+    85.0
+   ],
+   [
+    2009,
+    86.8
+   ],
+   [
+    2010,
+    88.7
+   ],
+   [
+    2011,
+    89.8
+   ],
+   [
+    2012,
+    92.3
+   ],
+   [
+    2013,
+    94.6
+   ],
+   [
+    2014,
+    96.0
+   ],
+   [
+    2015,
+    96.3
+   ],
+   [
+    2016,
+    97.0
+   ],
+   [
+    2017,
+    97.1
+   ],
+   [
+    2018,
+    97.3
+   ],
+   [
+    2019,
+    98.0
+   ],
+   [
+    2020,
+    96.5
+   ],
+   [
+    2021,
+    98.9
+   ],
+   [
+    2022,
+    97.9
+   ],
+   [
+    2023,
+    98.8
+   ],
+   [
+    2024,
+    99.8
+   ]
+  ]
+ },
+ "stats": {
+  "n_countries": 98,
+  "median_trust": 19.4,
+  "median_internet": 87.7,
+  "majority_trust": 9,
+  "internet_over_80": 73,
+  "connected_low_trust": 38,
+  "correlation": 0.39,
+  "vietnam": {
+   "country": "Vietnam",
+   "code": "VNM",
+   "trust": 27.7,
+   "internet": 84.2
+  },
+  "united_states": {
+   "country": "United States",
+   "code": "USA",
+   "trust": 37.0,
+   "internet": 94.7
+  },
+  "denmark": {
+   "country": "Denmark",
+   "code": "DNK",
+   "trust": 73.9,
+   "internet": 99.8
+  }
+ }
+}

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connected, Not Convinced: The Internet Arrived. Trust Didn't.</title>
+<meta name="description" content="In 98 countries the median share online is 87.7%, but the median share who say most people can be trusted is 19.4%. An interactive data story on connection and trust.">
+<style>
+/* Design contract: one reference only: editorial/data-journalism DESIGN.md (wired)
+   from awesome-design-md. Borrowed: white canvas, black ink, hairline rules,
+   square geometry, serif narrative + sans metadata, no shadows.
+   Not borrowed: brand name, logo, proprietary fonts, imagery or trade dress.
+   Chart colours stay functional (teal majority-trust, red connected-cautious). */
+:root{
+ --ink:#000;--ink-soft:#1a1a1a;--muted:#595959;--paper:#fff;--soft:#f5f5f5;
+ --line:#e0e0e0;--link:#057dbc;--accent:#b42318;--teal:#0e7c7b;--gold:#9a6a12;
+ --serif:Georgia,"Times New Roman",serif;
+ --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px 72px}
+.kicker{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);border-bottom:3px solid var(--ink);padding:18px 0 12px;margin:0 0 44px;display:flex;justify-content:space-between;gap:16px}
+.kicker::after{content:"98 countries · 2024";letter-spacing:.14em;color:var(--muted);white-space:nowrap}
+h1{font-size:clamp(46px,8vw,88px);font-weight:400;line-height:.98;letter-spacing:-.035em;margin:0 0 22px;max-width:900px}
+.dek{font-size:clamp(20px,2.7vw,27px);line-height:1.38;color:var(--ink-soft);max-width:820px;margin:0}
+.dek strong{font-weight:700}
+.byline{font-family:var(--sans);font-size:12px;line-height:1.7;letter-spacing:.04em;color:var(--muted);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 0;max-width:none}
+.big{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:0 0 48px;border-bottom:1px solid var(--line)}
+.card{padding:24px 20px 22px 0;border-top:3px solid var(--teal)}
+.card+.card{padding-left:20px;border-left:1px solid var(--line)}
+.card.red{border-top-color:var(--accent)}.card.gold{border-top-color:var(--gold)}
+.num{font-family:var(--sans);font-size:clamp(38px,4.6vw,56px);font-weight:700;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.lab{font-family:var(--sans);font-size:13px;line-height:1.45;color:var(--muted);margin-top:10px}
+h2{font-size:clamp(30px,4vw,42px);font-weight:400;line-height:1.08;letter-spacing:-.025em;margin:58px 0 12px;max-width:760px}
+p{font-size:19px;line-height:1.58;max-width:760px;margin:0 0 18px}
+figure{margin:28px 0 8px;border-top:2px solid var(--ink);padding:20px 0 0}
+figcaption{font-family:var(--sans);font-size:12.5px;line-height:1.55;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:14px;max-width:900px}
+svg{width:100%;height:auto;display:block}
+.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:0 0 10px;font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:.03em}
+.controls label{display:grid;gap:6px}
+input{font:400 16px var(--sans);padding:11px 12px;border:1px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);min-height:44px}
+button{font:700 14px var(--sans);letter-spacing:.03em;padding:11px 18px;min-height:44px;border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:0;cursor:pointer}
+button[aria-pressed="false"]{background:#fff;color:var(--ink)}
+button:hover{background:#fff;color:var(--ink)}
+button[aria-pressed="false"]:hover{background:var(--ink);color:#fff}
+#tip{font-family:var(--sans);font-size:14px;font-weight:700;min-height:24px;color:var(--accent);margin:4px 0}
+table{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:14px;font-variant-numeric:tabular-nums}
+caption{text-align:left}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{position:sticky;top:0;background:var(--soft);font-size:11px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+th:hover{text-decoration:underline;text-underline-offset:3px}
+td:nth-child(n+2),th:nth-child(n+2){text-align:right}
+tbody tr:hover{background:var(--soft)}
+.bar-row{display:grid;grid-template-columns:190px 1fr 60px;gap:14px;align-items:center;font-family:var(--sans);font-size:14px;margin:8px 0}
+.bar{height:18px;background:var(--soft);border:1px solid var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+.method{background:var(--soft);border-top:3px solid var(--ink);padding:26px 28px;margin:44px 0 0}
+.method h2{margin-top:0}
+.method ul{margin:0;padding-left:20px;max-width:860px}
+.method p,.method li{font-size:15.5px;line-height:1.6}
+.method li{margin:0 0 10px}
+a{color:var(--link);text-underline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+circle:focus{outline:none;stroke:var(--link);stroke-width:3}
+@media(max-width:820px){
+ .wrap{padding:0 18px 56px}.kicker{margin-bottom:32px}.kicker::after{display:none}
+ .big{grid-template-columns:1fr 1fr}
+ .card:nth-child(3){padding-left:0;border-left:0}
+ .card:nth-child(n+3){border-top-width:1px}
+ p{font-size:18px}.bar-row{grid-template-columns:118px 1fr 48px;gap:10px}
+ .method{padding:22px 18px}th,td{padding:8px 7px}
+}
+@media(max-width:340px){.big{grid-template-columns:1fr}.card+.card{padding-left:0;border-left:0}.num{font-size:42px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.controls{display:none}.wrap{max-width:none}figure,.method{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main class="wrap" id="main">
+<p class="kicker">Data journalism · Trust &amp; the internet</p>
+<h1>Connected, not convinced</h1>
+<p class="dek">The internet reached almost everyone. Trust did not follow. Across 98 countries, the typical country is <strong>87.7% online</strong>, yet only <strong>19.4%</strong> of its people say most people can be trusted.</p>
+<p class="byline">By Giang Dat · Published December 19, 2026 · Data: Integrated Values Surveys via Our World in Data; ITU via World Bank · Interactive: hover, tap or search any country</p>
+
+<section class="big" aria-label="Key numbers">
+<div class="card"><div class="num">87.7%</div><div class="lab">Median share of people online, 2024 (98 countries)</div></div>
+<div class="card red"><div class="num">19.4%</div><div class="lab">Median share who say “most people can be trusted”</div></div>
+<div class="card gold"><div class="num">9 of 98</div><div class="lab">Countries where a majority trusts most people</div></div>
+<div class="card red"><div class="num">38</div><div class="lab">Countries over 80% online, yet under 25% trusting</div></div>
+</section>
+
+<p>Internet access spread through cables, phones and cheap data. Vietnam went from 0.3% online in 2000 to 84.2% in 2024, and the world reached 71.2%. In this sample, 73 of 98 countries are already more than 80% online.</p>
+<p>Trust tells a different story. Asked whether most people can be trusted or whether you need to be very careful, majorities in 89 of 98 countries choose caution. Denmark is the outlier at the top: 73.9% trust, 99.8% online. The United States sits in the middle on trust (37.0%) despite 94.7% online. Vietnam, at 27.7% trust and 84.2% online, is more trusting than the typical country here. Nearly three-quarters of its respondents still say be careful.</p>
+
+<h2>Every country, two numbers</h2>
+<p>Each dot is a country. Right means more connected; up means more trusting. The dots lean upward (correlation 0.39), but they form a wide cloud. The crowded bottom-right corner holds the highly connected, deeply cautious countries.</p>
+<figure>
+<div class="controls">
+<label>Find a country <input id="search" type="search" list="countries" placeholder="e.g. Vietnam" aria-label="Search country" autocomplete="off"><datalist id="countries"></datalist></label>
+<button id="toggleLabels" aria-pressed="true">Labels on</button>
+</div>
+<div id="tip" role="status" aria-live="polite">Hover or tap a dot.</div>
+<svg id="scatter" viewBox="0 0 920 560" role="img" aria-label="Scatter plot of internet use versus trust for 98 countries"></svg>
+<figcaption>Trust: share agreeing “most people can be trusted”, latest Integrated Values Surveys wave (fielded 2017-2022 for most countries), via Our World in Data. Internet: share who used the internet in the last three months, 2024, ITU via World Bank. The two measures come from different years; read this as a portrait, not a before-and-after.</figcaption>
+</figure>
+
+<h2>The connected-but-cautious club</h2>
+<p>These countries are almost fully online and among the least trusting in the survey. Albania is 85.9% online; 2.8% of respondents say most people can be trusted. Cyprus, Greece, Bosnia and Herzegovina and Romania all pair internet use above 86% with trust below 13%. Lack of connection does not explain the low trust in these places.</p>
+<figure><div id="bars"></div>
+<figcaption>Lowest trust among countries more than 85% online. Bars show trust (%); labels show internet use (%).</figcaption></figure>
+
+<h2>Access rose everywhere</h2>
+<p>Vietnam's adoption curve climbs steeply, Denmark is near 100%, and the world has passed 70%. Trust is measured in survey waves years apart and moves slowly by comparison. For newsrooms, platforms and governments, distribution now reaches most people in much of the world. Credibility is a separate problem: a message can reach 87.7% of the typical country and still not be believed.</p>
+<figure><svg id="lines" viewBox="0 0 920 420" role="img" aria-label="Line chart of internet use 2000 to 2024 for Vietnam, world, United States and Denmark"></svg>
+<figcaption>Share of population using the internet, 2000-2024. ITU via World Bank (indicator IT.NET.USER.ZS), via Our World in Data.</figcaption></figure>
+
+<h2>What this does not show</h2>
+<p>Trust here means trust in <em>people in general</em>. Trust in media, government or platforms is a different measure. The trust figures come from one survey question, fielded in different years across countries, and national averages hide regional and generational splits. The correlation of 0.39 does not mean going online makes people trust; richer, safer countries tend to have both. The data do show that connection alone has not produced a trusting public. In 38 countries, near-universal access and minority trust already coexist.</p>
+
+<div class="method">
+<h2 style="margin-top:0">Methodology &amp; sources</h2>
+<ul>
+<li><strong>Trust:</strong> Our World in Data, “Trust in others” (Integrated Values Surveys, combining World Values Survey and European Values Study), latest available wave per country, mostly fielded 2017-2022. <a href="https://ourworldindata.org/grapher/self-reported-trust-attitudes">Dataset</a>.</li>
+<li><strong>Internet use:</strong> Our World in Data, “Share of the population using the Internet” (ITU via World Bank, IT.NET.USER.ZS), 2024 for the scatter; 2000-2024 for the lines. <a href="https://ourworldindata.org/grapher/share-of-individuals-using-the-internet">Dataset</a>.</li>
+<li><strong>Sample:</strong> 98 countries present in both datasets with ISO codes. Medians and counts are computed across those 98; correlation is Pearson r on country-level percentages.</li>
+<li><strong>Reproducibility:</strong> a Python script downloads both source CSVs, merges on country code, and recomputes every number on this page.</li>
+<li><strong>AI disclosure:</strong> an AI assistant (Muse) helped gather and check the data, write the analysis code, and draft and build this page. Every figure was recomputed from the source files and reviewed by the author, who is responsible for the work.</li>
+</ul>
+</div>
+
+<h2>The full table</h2>
+<p>All 98 countries, sortable. Click a heading to sort.</p>
+<div style="overflow-x:auto"><table id="tbl"><caption class="sr">Internet use, trust and gap for 98 countries. Activate a column heading to sort.</caption><thead><tr>
+<th scope="col" tabindex="0" data-k="country" aria-sort="none" title="Sort">Country</th><th scope="col" tabindex="0" data-k="internet" aria-sort="none" title="Sort">Online 2024 (%)</th><th scope="col" tabindex="0" data-k="trust" aria-sort="none" title="Sort">Trust (%)</th><th scope="col" tabindex="0" data-k="gap" aria-sort="none" title="Sort">Gap (pp)</th>
+</tr></thead><tbody></tbody></table></div>
+<p style="font-family:Helvetica,Arial,sans-serif;font-size:13px;color:var(--muted)">Gap = internet use minus trust, in percentage points. A descriptive contrast of two different measures, not a single scale.</p>
+</main>
+<script>
+const DATA = {"countries": [{"country": "Denmark", "code": "DNK", "trust": 73.9, "internet": 99.8}, {"country": "Norway", "code": "NOR", "trust": 72.1, "internet": 99.0}, {"country": "Finland", "code": "FIN", "trust": 68.4, "internet": 93.7}, {"country": "China", "code": "CHN", "trust": 63.5, "internet": 92.0}, {"country": "Sweden", "code": "SWE", "trust": 62.8, "internet": 95.5}, {"country": "Iceland", "code": "ISL", "trust": 62.3, "internet": 98.2}, {"country": "Switzerland", "code": "CHE", "trust": 58.5, "internet": 97.3}, {"country": "Netherlands", "code": "NLD", "trust": 57.0, "internet": 97.0}, {"country": "New Zealand", "code": "NZL", "trust": 56.6, "internet": 93.5}, {"country": "Austria", "code": "AUT", "trust": 49.8, "internet": 94.9}, {"country": "Australia", "code": "AUS", "trust": 48.5, "internet": 96.1}, {"country": "Canada", "code": "CAN", "trust": 46.7, "internet": 94.4}, {"country": "United Kingdom", "code": "GBR", "trust": 43.3, "internet": 95.5}, {"country": "Germany", "code": "DEU", "trust": 41.6, "internet": 93.5}, {"country": "Spain", "code": "ESP", "trust": 41.0, "internet": 95.8}, {"country": "Belarus", "code": "BLR", "trust": 40.0, "internet": 94.3}, {"country": "Yemen", "code": "YEM", "trust": 38.5, "internet": 17.5}, {"country": "United States", "code": "USA", "trust": 37.0, "internet": 94.7}, {"country": "Singapore", "code": "SGP", "trust": 34.4, "internet": 94.4}, {"country": "Estonia", "code": "EST", "trust": 33.9, "internet": 92.2}, {"country": "Japan", "code": "JPN", "trust": 33.7, "internet": 85.5}, {"country": "Uzbekistan", "code": "UZB", "trust": 33.6, "internet": 89.5}, {"country": "South Korea", "code": "KOR", "trust": 32.9, "internet": 97.9}, {"country": "Lithuania", "code": "LTU", "trust": 31.7, "internet": 89.2}, {"country": "Thailand", "code": "THA", "trust": 28.9, "internet": 90.9}, {"country": "Kuwait", "code": "KWT", "trust": 28.5, "internet": 99.7}, {"country": "Ukraine", "code": "UKR", "trust": 28.3, "internet": 82.5}, {"country": "Vietnam", "code": "VNM", "trust": 27.7, "internet": 84.2}, {"country": "Czechia", "code": "CZE", "trust": 27.3, "internet": 87.7}, {"country": "Hungary", "code": "HUN", "trust": 27.2, "internet": 93.8}, {"country": "Italy", "code": "ITA", "trust": 26.6, "internet": 89.2}, {"country": "Azerbaijan", "code": "AZE", "trust": 26.3, "internet": 90.4}, {"country": "France", "code": "FRA", "trust": 26.3, "internet": 88.7}, {"country": "Mongolia", "code": "MNG", "trust": 26.0, "internet": 85.1}, {"country": "Andorra", "code": "AND", "trust": 25.5, "internet": 94.4}, {"country": "Slovenia", "code": "SVN", "trust": 25.3, "internet": 90.8}, {"country": "Poland", "code": "POL", "trust": 24.1, "internet": 88.6}, {"country": "Pakistan", "code": "PAK", "trust": 23.3, "internet": 57.3}, {"country": "South Africa", "code": "ZAF", "trust": 23.3, "internet": 78.4}, {"country": "Russia", "code": "RUS", "trust": 22.9, "internet": 94.4}, {"country": "Kazakhstan", "code": "KAZ", "trust": 22.8, "internet": 93.4}, {"country": "Latvia", "code": "LVA", "trust": 22.2, "internet": 92.7}, {"country": "Montenegro", "code": "MNE", "trust": 21.7, "internet": 88.9}, {"country": "Slovakia", "code": "SVK", "trust": 21.6, "internet": 89.8}, {"country": "Qatar", "code": "QAT", "trust": 21.4, "internet": 98.1}, {"country": "Haiti", "code": "HTI", "trust": 21.3, "internet": 47.9}, {"country": "Maldives", "code": "MDV", "trust": 21.1, "internet": 85.2}, {"country": "Tajikistan", "code": "TJK", "trust": 20.6, "internet": 55.8}, {"country": "Malaysia", "code": "MYS", "trust": 19.6, "internet": 98.0}, {"country": "Argentina", "code": "ARG", "trust": 19.2, "internet": 89.7}, {"country": "Guatemala", "code": "GTM", "trust": 18.0, "internet": 60.2}, {"country": "Puerto Rico", "code": "PRI", "trust": 17.7, "internet": 87.3}, {"country": "Armenia", "code": "ARM", "trust": 17.5, "internet": 81.3}, {"country": "Algeria", "code": "DZA", "trust": 17.2, "internet": 77.4}, {"country": "Bulgaria", "code": "BGR", "trust": 17.1, "internet": 82.4}, {"country": "India", "code": "IND", "trust": 16.9, "internet": 64.9}, {"country": "Portugal", "code": "PRT", "trust": 16.9, "internet": 88.5}, {"country": "Rwanda", "code": "RWA", "trust": 16.6, "internet": 31.7}, {"country": "Morocco", "code": "MAR", "trust": 16.5, "internet": 91.2}, {"country": "Serbia", "code": "SRB", "trust": 16.3, "internet": 87.7}, {"country": "Jordan", "code": "JOR", "trust": 15.9, "internet": 95.6}, {"country": "Palestine", "code": "PSE", "trust": 15.8, "internet": 86.6}, {"country": "Myanmar", "code": "MMR", "trust": 15.1, "internet": 45.4}, {"country": "North Macedonia", "code": "MKD", "trust": 15.1, "internet": 93.6}, {"country": "Iran", "code": "IRN", "trust": 14.8, "internet": 85.3}, {"country": "Uruguay", "code": "URY", "trust": 14.5, "internet": 92.0}, {"country": "Venezuela", "code": "VEN", "trust": 14.2, "internet": 76.7}, {"country": "Turkey", "code": "TUR", "trust": 14.0, "internet": 87.3}, {"country": "Tunisia", "code": "TUN", "trust": 13.8, "internet": 76.5}, {"country": "Croatia", "code": "HRV", "trust": 13.6, "internet": 83.6}, {"country": "Nigeria", "code": "NGA", "trust": 13.0, "internet": 41.2}, {"country": "Bangladesh", "code": "BGD", "trust": 12.9, "internet": 53.4}, {"country": "Chile", "code": "CHL", "trust": 12.9, "internet": 95.6}, {"country": "Kyrgyzstan", "code": "KGZ", "trust": 12.8, "internet": 92.0}, {"country": "Romania", "code": "ROU", "trust": 12.1, "internet": 91.3}, {"country": "Ethiopia", "code": "ETH", "trust": 11.9, "internet": 21.9}, {"country": "Iraq", "code": "IRQ", "trust": 11.0, "internet": 81.5}, {"country": "Mexico", "code": "MEX", "trust": 10.5, "internet": 83.1}, {"country": "Lebanon", "code": "LBN", "trust": 9.9, "internet": 80.6}, {"country": "Bosnia and Herzegovina", "code": "BIH", "trust": 9.6, "internet": 86.1}, {"country": "Kenya", "code": "KEN", "trust": 9.5, "internet": 35.0}, {"country": "Libya", "code": "LBY", "trust": 9.1, "internet": 82.0}, {"country": "Georgia", "code": "GEO", "trust": 9.0, "internet": 83.8}, {"country": "Bolivia", "code": "BOL", "trust": 8.5, "internet": 79.7}, {"country": "Greece", "code": "GRC", "trust": 8.4, "internet": 86.3}, {"country": "Egypt", "code": "EGY", "trust": 7.3, "internet": 74.6}, {"country": "Cyprus", "code": "CYP", "trust": 6.6, "internet": 89.6}, {"country": "Brazil", "code": "BRA", "trust": 6.5, "internet": 84.5}, {"country": "Ecuador", "code": "ECU", "trust": 5.8, "internet": 77.2}, {"country": "Philippines", "code": "PHL", "trust": 5.3, "internet": 67.3}, {"country": "Ghana", "code": "GHA", "trust": 5.0, "internet": 72.2}, {"country": "Indonesia", "code": "IDN", "trust": 4.6, "internet": 72.8}, {"country": "Colombia", "code": "COL", "trust": 4.5, "internet": 79.3}, {"country": "Nicaragua", "code": "NIC", "trust": 4.2, "internet": 61.4}, {"country": "Peru", "code": "PER", "trust": 4.2, "internet": 82.0}, {"country": "Trinidad and Tobago", "code": "TTO", "trust": 3.2, "internet": 82.2}, {"country": "Albania", "code": "ALB", "trust": 2.8, "internet": 85.9}, {"country": "Zimbabwe", "code": "ZWE", "trust": 2.1, "internet": 41.6}], "series": {"Vietnam": [[2000, 0.3], [2001, 1.3], [2002, 1.9], [2003, 3.8], [2004, 7.6], [2005, 12.7], [2006, 17.3], [2007, 20.8], [2008, 23.9], [2009, 26.6], [2010, 30.6], [2011, 35.1], [2012, 36.8], [2013, 38.5], [2014, 41.0], [2015, 45.0], [2016, 53.0], [2017, 58.1], [2018, 69.8], [2019, 68.7], [2020, 70.3], [2021, 74.2], [2022, 78.6], [2023, 78.1], [2024, 84.2]], "World": [[2005, 15.6], [2006, 17.2], [2007, 20.2], [2008, 22.8], [2009, 25.3], [2010, 28.4], [2011, 30.9], [2012, 33.3], [2013, 35.3], [2014, 37.4], [2015, 39.9], [2016, 43.6], [2017, 46.3], [2018, 49.4], [2019, 53.9], [2020, 60.1], [2021, 63.8], [2022, 67.0], [2023, 69.2], [2024, 71.2], [2025, 73.6]], "United States": [[2000, 43.1], [2001, 49.1], [2002, 58.8], [2003, 61.7], [2004, 64.8], [2005, 68.0], [2006, 68.9], [2007, 75.0], [2008, 74.0], [2009, 71.0], [2010, 71.7], [2011, 69.7], [2012, 74.7], [2013, 71.4], [2014, 73.0], [2015, 74.6], [2016, 85.5], [2017, 87.3], [2018, 88.5], [2019, 89.4], [2020, 90.3], [2021, 91.3], [2022, 92.7], [2023, 93.5], [2024, 94.7]], "Denmark": [[2000, 39.2], [2001, 43.0], [2002, 64.2], [2003, 76.3], [2004, 80.9], [2005, 82.7], [2006, 86.7], [2007, 85.0], [2008, 85.0], [2009, 86.8], [2010, 88.7], [2011, 89.8], [2012, 92.3], [2013, 94.6], [2014, 96.0], [2015, 96.3], [2016, 97.0], [2017, 97.1], [2018, 97.3], [2019, 98.0], [2020, 96.5], [2021, 98.9], [2022, 97.9], [2023, 98.8], [2024, 99.8]]}, "stats": {"n_countries": 98, "median_trust": 19.4, "median_internet": 87.7, "majority_trust": 9, "internet_over_80": 73, "connected_low_trust": 38, "correlation": 0.39, "vietnam": {"country": "Vietnam", "code": "VNM", "trust": 27.7, "internet": 84.2}, "united_states": {"country": "United States", "code": "USA", "trust": 37.0, "internet": 94.7}, "denmark": {"country": "Denmark", "code": "DNK", "trust": 73.9, "internet": 99.8}}};
+const C = DATA.countries;
+const NS='http://www.w3.org/2000/svg';
+function el(n,a){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e}
+function txt(svg,x,y,s,size,fill,anchor){const t=el('text',{x,y,'font-size':size||13,fill:fill||'#5b6b7a','text-anchor':anchor||'middle','font-family':'Helvetica,Arial,sans-serif'});t.textContent=s;svg.appendChild(t);return t}
+// Scatter
+const svg=document.getElementById('scatter'),tip=document.getElementById('tip');
+const L=70,R=890,T=30,B=500, X=v=>L+(v/100)*(R-L), Y=v=>B-(v/80)*(B-T);
+[0,20,40,60,80].forEach(v=>{svg.appendChild(el('line',{x1:L,x2:R,y1:Y(v),y2:Y(v),stroke:'#eee3d2'}));txt(svg,L-10,Y(v)+4,v,12,'#5b6b7a','end')});
+[0,25,50,75,100].forEach(v=>{svg.appendChild(el('line',{x1:X(v),x2:X(v),y1:T,y2:B,stroke:'#f3ecdd'}));txt(svg,X(v),B+22,v,12)});
+txt(svg,(L+R)/2,B+48,'Share of population online, 2024 (%)',14,'#14202e');
+const yl=txt(svg,22,(T+B)/2,'Share who trust most people (%)',14,'#14202e');yl.setAttribute('transform',`rotate(-90 22 ${(T+B)/2})`);
+// quadrant shading: connected low trust
+svg.appendChild(el('rect',{x:X(80),y:Y(25),width:X(100)-X(80),height:Y(0)-Y(25),fill:'#c0392b',opacity:.07}));
+txt(svg,X(90),Y(25)-26,'38 countries:',12,'#c0392b');txt(svg,X(90),Y(25)-11,'>80% online, <25% trust',12,'#c0392b');
+const labels=new Set(['Denmark','Norway','China','United States','Vietnam','Albania','Greece','Chile','Brazil','India','Japan','France']);
+const dots={};
+C.forEach(d=>{
+  const c=el('circle',{cx:X(d.internet),cy:Y(d.trust),r:6,fill:d.internet>80&&d.trust<25?'#c0392b':(d.trust>50?'#0e7c7b':'#7d94a8'),opacity:.82,stroke:'#fff','stroke-width':1.2,tabindex:0,role:'button','aria-label':`${d.country}: ${d.internet}% online, ${d.trust}% trust`});
+  const show=()=>{tip.textContent=`${d.country}: ${d.internet}% online · ${d.trust}% trust`;c.setAttribute('r',9)};
+  const hide=()=>{c.setAttribute('r',6)};
+  c.addEventListener('mouseenter',show);c.addEventListener('mouseleave',hide);
+  c.addEventListener('focus',show);c.addEventListener('blur',hide);c.addEventListener('click',show);
+  svg.appendChild(c);dots[d.country.toLowerCase()]=c;
+  if(labels.has(d.country)){const right=d.internet>88;const t=txt(svg,X(d.internet)+(right?-9:9),Y(d.trust)+4,d.country,12,'#14202e',right?'end':'start');t.classList.add('lbl')}
+});
+document.getElementById('countries').innerHTML=C.map(d=>`<option value="${d.country}"></option>`).join('');
+document.getElementById('search').addEventListener('input',e=>{
+  const q=e.target.value.trim().toLowerCase();const c=dots[q];
+  if(c){c.dispatchEvent(new Event('mouseenter'));c.setAttribute('stroke','#d9a441');c.setAttribute('stroke-width',3)}
+});
+const tb=document.getElementById('toggleLabels');
+tb.addEventListener('click',()=>{const on=tb.getAttribute('aria-pressed')==='true';tb.setAttribute('aria-pressed',String(!on));tb.textContent=on?'Labels off':'Labels on';document.querySelectorAll('.lbl').forEach(t=>t.style.display=on?'none':'')});
+// Bars
+const low=C.filter(d=>d.internet>85).sort((a,b)=>a.trust-b.trust).slice(0,8);
+document.getElementById('bars').innerHTML=low.map(d=>
+ `<div class="bar-row"><span>${d.country}</span><span class="bar"><i style="width:${d.trust}%"></i></span><span>${d.trust}%</span></div>
+  <div class="bar-row" style="font-size:12px;color:#5b6b7a"><span></span><span>${d.internet}% online</span><span></span></div>`).join('');
+// Lines
+const ls=document.getElementById('lines'),LL=60,LR=760,LT=26,LB=360;
+const LX=y=>LL+((y-2000)/24)*(LR-LL), LY=v=>LB-(v/100)*(LB-LT);
+[0,25,50,75,100].forEach(v=>{ls.appendChild(el('line',{x1:LL,x2:LR,y1:LY(v),y2:LY(v),stroke:'#eee3d2'}));txt(ls,LL-8,LY(v)+4,v,12,'#5b6b7a','end')});
+[2000,2005,2010,2015,2020,2024].forEach(y=>txt(ls,LX(y),LB+22,y,12));
+const colors={Vietnam:'#c0392b',World:'#5b6b7a','United States':'#0e7c7b',Denmark:'#d9a441'};
+Object.entries(DATA.series).forEach(([name,pts])=>{
+  const p=el('polyline',{points:pts.map(([y,v])=>`${LX(y)},${LY(v)}`).join(' '),fill:'none',stroke:colors[name],'stroke-width':3});
+  ls.appendChild(p);
+  const last=pts[pts.length-1];
+  txt(ls,LR+12,LY(last[1])+4,`${name} ${last[1]}%`,13,colors[name],'start');
+});
+// Table
+const tbody=document.querySelector('#tbl tbody');
+function render(rows){tbody.innerHTML=rows.map(d=>`<tr><td>${d.country}</td><td>${d.internet}</td><td>${d.trust}</td><td>${(d.internet-d.trust).toFixed(1)}</td></tr>`).join('')}
+render([...C].sort((a,b)=>b.internet-b.trust-(a.internet-a.trust)));
+document.querySelectorAll('#tbl th').forEach(th=>{
+ th.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();th.click()}});
+ th.addEventListener('click',()=>{
+  document.querySelectorAll('#tbl th').forEach(h=>h.setAttribute('aria-sort','none'));
+  th.setAttribute('aria-sort','descending');
+  const k=th.dataset.k;
+  const rows=[...C].sort((a,b)=>k==='country'?a.country.localeCompare(b.country):k==='gap'?(b.internet-b.trust)-(a.internet-a.trust):b[k]-a[k]);
+  render(rows);
+ })});
+</script>
+</body>
+</html>

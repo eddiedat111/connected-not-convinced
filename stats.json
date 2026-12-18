@@ -1,0 +1,27 @@
+{
+ "n_countries": 98,
+ "median_trust": 19.4,
+ "median_internet": 87.7,
+ "majority_trust": 9,
+ "internet_over_80": 73,
+ "connected_low_trust": 38,
+ "correlation": 0.39,
+ "vietnam": {
+  "country": "Vietnam",
+  "code": "VNM",
+  "trust": 27.7,
+  "internet": 84.2
+ },
+ "united_states": {
+  "country": "United States",
+  "code": "USA",
+  "trust": 37.0,
+  "internet": 94.7
+ },
+ "denmark": {
+  "country": "Denmark",
+  "code": "DNK",
+  "trust": 73.9,
+  "internet": 99.8
+ }
+}
